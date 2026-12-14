@@ -1,0 +1,54 @@
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tel-card {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.tel-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+}
+
+.tel-val {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 4px 0 2px;
+}
+
+.tel-sub {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.tel-bar-bg {
+  height: 7px;
+  background-color: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.tel-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Cores das barras */
+#barGpu { background-color: #38bdf8; }
+#barVram { background-color: #a855f7; }
+#barTemp { background-color: #f59e0b; }
+#barCpu { background-color: #22c55e; }
+#barRam { background-color: #f43f5e; }

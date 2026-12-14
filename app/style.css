@@ -1,0 +1,339 @@
+/* Reset e Variáveis */
+:root {
+    --bg-color: #0b1120;
+    --card-bg: #111827;
+    --border-color: #334155;
+    --accent-cyan: #38bdf8;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --text-primary: #f1f5f9;
+    --text-secondary: #9ca3af;
+    
+    /* Cores de Botões e Inputs */
+    --input-bg: #0f172a;
+    --btn-bg: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header e Badges --- */
+#main-header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.badge-container, .status-badge, .badge-offline, .lm-connection {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--accent-cyan);
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- Inputs e Textareas --- */
+#lmUrl, input[type="text"], input[type="number"], select, textarea {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    font-size: 1rem;
+    width: 100%;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#lmUrl {
+    min-width: 195px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+}
+
+/* --- Botões Gerais e Específicos --- */
+#checkLmBtn, #clearBtn {
+    background-color: var(--btn-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+}
+
+#checkLmBtn:hover, #clearBtn:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-color);
+    border-color: var(--accent-cyan);
+}
+
+/* --- Layout Principal e Cards --- */
+main.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Chat Interface --- */
+.quick-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.quick-btn {
+    background-color: var(--btn-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.quick-btn:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-color);
+}
+
+#promptInput {
+    width: 100%;
+    resize: vertical;
+    min-height: 80px;
+    margin-bottom: 20px;
+}
+
+.chat-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+#sendBtn {
+    background-color: var(--accent-cyan);
+    color: var(--bg-color);
+    font-weight: bold;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#sendBtn:hover {
+    opacity: 0.9;
+}
+
+/* --- Chat Output --- */
+#chatOutput.chat-container {
+    background-color: var(--bg-color); /* Mesma cor do body para contraste ou #1e293b */
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 400px;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+#chatOutput.chat-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chatOutput.chat-container::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+
+/* --- Métricas e Cálculos --- */
+.metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+#metricTtft, #metricTps, #metricTokens, #metricTime {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+#metricTtft h3, #metricTps h3, #metricTokens h3, #metricTime h3 {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+#metricTtft .value, #metricTps .value, #metricTokens .value, #metricTime .value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-cyan);
+}
+
+/* --- Formulário de Cálculo e Conversor --- */
+#calcForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.row, .col {
+    width: 100%;
+    padding: 0 5px;
+}
+
+#calcBtn {
+    background-color: var(--btn-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+#calcResult {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.converter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#convDec, #convBin, #convHex {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 6px;
+}
+
+/* --- Histórico e Footer --- */
+#historyList {
+    list-style-type: none;
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#historyList li {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+#clearHistoryBtn {
+    background-color: var(--btn-bg);
+    color: var(--accent-red);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    margin-top: 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#clearHistoryBtn:hover {
+    background-color: rgba(239, 68, 68, 0.2);
+}
+
+.requirements-list {
+    list-style-type: none;
+    margin-top: 15px;
+    padding-left: 10px;
+}
+
+.requirements-list li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.requirements-list li::before {
+    content: "•";
+    color: var(--accent-cyan);
+    position: absolute;
+    left: 0;
+}
+
+footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .metrics-row {
+        grid-template-columns: 1fr;
+    }
+    
+    #calcForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #lmUrl {
+        width: 100%;
+    }
+}

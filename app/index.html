@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultor & Simulador Offline de ARQC — Time 7 (IFAL BSI 2026.2)</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./telemetry.css">
+    <script src="./telemetry.js" defer></script>
+</head>
+<body>
+
+<header id="main-header">
+    <div class="container header-content">
+        <h1>Consultor & Simulador Offline de ARQC — Time 7 (IFAL BSI 2026.2)</h1>
+        
+        <div class="badge-container">
+            <span id="lmStatus" class="status-badge">Verificando...</span>
+            <span class="badge-offline">✈ 100% Offline (Modo Avião)</span>
+        </div>
+
+        <section class="lm-connection">
+            <input type="text" id="lmUrl" value="http://127.0.0.1:3007" placeholder="URL do LM Local">
+            <button id="checkLmBtn">Verificar Conectividade</button>
+        </section>
+    </div>
+</header>
+
+<main class="container">
+    
+    <section id="telemetry-section" class="card">
+        <h2>Monitoramento de Hardware em Tempo Real</h2>
+        <div class="telemetry-grid">
+            <div class="tel-card"><div class="tel-label">GPU (Uso)</div><div class="tel-val" id="telGpuUtil">--%</div><div class="tel-sub" id="telGpuName">Detectando...</div><div class="tel-bar-bg"><div class="tel-bar-fill" id="barGpu"></div></div></div>
+            <div class="tel-card"><div class="tel-label">VRAM (GPU)</div><div class="tel-val" id="telVram">-- MiB</div><div class="tel-sub" id="telVramPct">--%</div><div class="tel-bar-bg"><div class="tel-bar-fill" id="barVram"></div></div></div>
+            <div class="tel-card"><div class="tel-label">Temp GPU</div><div class="tel-val" id="telTemp">-- °C</div><div class="tel-sub" id="telPower">-- W</div><div class="tel-bar-bg"><div class="tel-bar-fill" id="barTemp"></div></div></div>
+            <div class="tel-card"><div class="tel-label">CPU (Uso)</div><div class="tel-val" id="telCpu">--%</div><div class="tel-sub" id="telCpuCores">-- threads</div><div class="tel-bar-bg"><div class="tel-bar-fill" id="barCpu"></div></div></div>
+            <div class="tel-card"><div class="tel-label">Memória RAM</div><div class="tel-val" id="telRam">-- GB</div><div class="tel-sub" id="telRamPct">--%</div><div class="tel-bar-bg"><div class="tel-bar-fill" id="barRam"></div></div></div>
+        </div>
+    </section>
+
+    <!-- 1. Consultor Section -->
+    <section id="consultor-section" class="card">
+        <h2>Consultor de LLMs Locais</h2>
+        
+        <div class="quick-actions">
+            <button class="quick-btn" data-prompt="Compare performance e uso de memória entre modelos rodando em GPU vs CPU (ex: Ollama, LM Studio).">1. GPU vs CPU em LLMs locais</button>
+            <button class="quick-btn" data-prompt="Explique o fluxo de dados desde o Disco até a VRAM da GPU (Disco->RAM->PCIe->VRAM) e gargalos potenciais.">2. Caminho dos dados Disco->RAM->PCIe->VRAM->GPU</button>
+            <button class="quick-btn" data-prompt="Descreva os sintomas de estouro de VRAM, o conceito de Swap em GPUs (CPU RAM) e como mitigar isso.">3. Estouro de VRAM e Swap</button>
+        </div>
+
+        <textarea id="promptInput" rows="5" placeholder="Digite sua consulta sobre ARQC aqui..."></textarea>
+        
+        <div class="chat-controls">
+            <button id="sendBtn">Enviar Consulta</button>
+            <button id="clearBtn">Limpar Chat</button>
+        </div>
+
+        <div id="chatOutput" class="chat-container"></div>
+
+        <div class="metrics-row">
+            <span id="metricTtft">TTFT: -</span>
+            <span id="metricTps">TPS: -</span>
+            <span id="metricTokens">Tokens/s: -</span>
+            <span id="metricTime">Tempo Total: -</span>
+        </div>
+    </section>
+
+    <!-- 2. Hardware Section -->
+    <section id="hardware-section" class="card">
+        <h2>Simulador de Capacidade (VRAM)</h2>
+        
+        <form id="calcForm">
+            <div class="row col">
+                <label for="calcParams">Parâmetros (B):</label>
+                <input type="number" id="calcParams" value="4" step="0.1">
+            </div>
+
+            <div class="row col">
+                <label for="calcQuant">Precisão:</label>
+                <select id="calcQuant">
+                    <option value="4">FP16 (4 bits)</option>
+                    <option value="8">INT8 (8 bits)</option>
+                    <option value="16" selected>BF16/FP16 (16 bits)</option>
+                </select>
+            </div>
+
+            <div class="row col">
+                <label for="calcVram">VRAM Disponível (GB):</label>
+                <input type="number" id="calcVram" value="6" step="0.1">
+            </div>
+
+            <div class="row col">
+                <label for="calcBand">Largura de Banda PCIe (GB/s):</label>
+                <input type="number" id="calcBand" value="192" step="0.1">
+            </div>
+
+            <button id="calcBtn">Calcular Capacidade</button>
+        </form>
+
+        <div id="calcResult"></div>
+    </section>
+
+    <!-- 3. Converter Section -->
+    <section id="converter-section" class="card">
+        <h2>Conversor de Bits (Decimal/Binário/Hex)</h2>
+        
+        <div class="converter-grid">
+            <input type="number" id="convDec" placeholder="Decimal">
+            <input type="text" id="convBin" readonly placeholder="Binário">
+            <input type="text" id="convHex" readonly placeholder="Hexadecimal">
+            
+            <button class="quick-btn" onclick="convertNumbers()">Converter Agora</button>
+        </div>
+    </section>
+
+    <!-- 4. History Section -->
+    <section id="history-section" class="card">
+        <h2>Histórico e Requisitos</h2>
+        
+        <div id="historyList"></div>
+        
+        <hr>
+        
+        <h3>Requisitos do Sistema (Time 7)</h3>
+        <ul class="requirements-list">
+            <li><strong>Modo Avião:</strong> Operação offline total, sem dependência de internet.</li>
+            <li><strong>Hardware Base:</strong> Qwen 3.5 4B + RTX 3050 6GB (Simulado).</li>
+            <li><strong>Limitações:</strong> Simulação de gargalos de VRAM e latência PCIe.</li>
+        </ul>
+
+        <button id="clearHistoryBtn">Limpar Histórico</button>
+    </section>
+
+</main>
+
+<footer>
+    IFAL BSI 2026.2 - Time 7
+</footer>
+
+</body>
+</html>
