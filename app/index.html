@@ -22,6 +22,9 @@
 
         <section class="lm-connection">
             <input type="text" id="lmUrl" value="http://127.0.0.1:3007" placeholder="URL do LM Local">
+            <select id="modelSelect" title="Modelo local">
+                <option value="qwen3.5-4b@q4_k_m">qwen3.5-4b@q4_k_m</option>
+            </select>
             <button id="checkLmBtn">Verificar Conectividade</button>
         </section>
     </div>
@@ -50,20 +53,27 @@
             <button class="quick-btn" data-prompt="Descreva os sintomas de estouro de VRAM, o conceito de Swap em GPUs (CPU RAM) e como mitigar isso.">3. Estouro de VRAM e Swap</button>
         </div>
 
-        <textarea id="promptInput" rows="5" placeholder="Digite sua consulta sobre ARQC aqui..."></textarea>
+        <textarea id="promptInput" rows="5" placeholder="Digite sua consulta sobre ARQC aqui... (Ctrl+Enter para enviar)"></textarea>
         
         <div class="chat-controls">
-            <button id="sendBtn">Enviar Consulta</button>
-            <button id="clearBtn">Limpar Chat</button>
+            <div class="chat-btn-group">
+                <button id="sendBtn">Enviar Consulta</button>
+                <button id="stopBtn" disabled>Parar</button>
+            </div>
+            <div class="chat-btn-group">
+                <button id="copyBtn">Copiar Resposta</button>
+                <button id="clearBtn">Limpar Chat</button>
+            </div>
         </div>
 
         <div id="chatOutput" class="chat-container"></div>
 
         <div class="metrics-row">
+            <span id="phaseStatus">Fase: Pronto</span>
             <span id="metricTtft">TTFT: -</span>
             <span id="metricTps">TPS: -</span>
-            <span id="metricTokens">Tokens/s: -</span>
-            <span id="metricTime">Tempo Total: -</span>
+            <span id="metricTokens">Tokens: -</span>
+            <span id="metricTime">Tempo: -</span>
         </div>
     </section>
 
@@ -74,26 +84,26 @@
         <form id="calcForm">
             <div class="row col">
                 <label for="calcParams">Parâmetros (B):</label>
-                <input type="number" id="calcParams" value="4" step="0.1">
+                <input type="number" id="calcParams" value="4" step="0.1" min="0.1">
             </div>
 
             <div class="row col">
                 <label for="calcQuant">Precisão:</label>
                 <select id="calcQuant">
-                    <option value="4">FP16 (4 bits)</option>
+                    <option value="4" selected>INT4 / Q4 (4 bits)</option>
                     <option value="8">INT8 (8 bits)</option>
-                    <option value="16" selected>BF16/FP16 (16 bits)</option>
+                    <option value="16">BF16/FP16 (16 bits)</option>
                 </select>
             </div>
 
             <div class="row col">
                 <label for="calcVram">VRAM Disponível (GB):</label>
-                <input type="number" id="calcVram" value="6" step="0.1">
+                <input type="number" id="calcVram" value="6" step="0.1" min="0.1">
             </div>
 
             <div class="row col">
-                <label for="calcBand">Largura de Banda PCIe (GB/s):</label>
-                <input type="number" id="calcBand" value="192" step="0.1">
+                <label for="calcBand">Largura de Banda VRAM (GB/s):</label>
+                <input type="number" id="calcBand" value="192" step="0.1" min="0.1">
             </div>
 
             <button id="calcBtn">Calcular Capacidade</button>
@@ -107,9 +117,9 @@
         <h2>Conversor de Bits (Decimal/Binário/Hex)</h2>
         
         <div class="converter-grid">
-            <input type="number" id="convDec" placeholder="Decimal">
-            <input type="text" id="convBin" readonly placeholder="Binário">
-            <input type="text" id="convHex" readonly placeholder="Hexadecimal">
+            <input type="number" id="convDec" step="1" placeholder="Decimal">
+            <input type="text" id="convBin" placeholder="Binário">
+            <input type="text" id="convHex" placeholder="Hexadecimal">
             
             <button class="quick-btn" onclick="convertNumbers()">Converter Agora</button>
         </div>
@@ -117,10 +127,16 @@
 
     <!-- 4. History Section -->
     <section id="history-section" class="card">
-        <h2>Histórico e Requisitos</h2>
+        <h2>Histórico e Comparação de Modelos</h2>
         
+        <div id="modelSummary" class="model-summary"></div>
         <div id="historyList"></div>
         
+        <div class="history-actions">
+            <button id="exportCsvBtn">Exportar CSV</button>
+            <button id="clearHistoryBtn">Limpar Histórico</button>
+        </div>
+
         <hr>
         
         <h3>Requisitos do Sistema (Time 7)</h3>
@@ -129,8 +145,6 @@
             <li><strong>Hardware Base:</strong> Qwen 3.5 4B + RTX 3050 6GB (Simulado).</li>
             <li><strong>Limitações:</strong> Simulação de gargalos de VRAM e latência PCIe.</li>
         </ul>
-
-        <button id="clearHistoryBtn">Limpar Histórico</button>
     </section>
 
 </main>
